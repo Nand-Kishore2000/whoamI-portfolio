@@ -511,12 +511,12 @@ export default function HomePage() {
               },
               {
                 // label: "LinkedIn",
-                href: "https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME/",
+                href: "http://linkedin.com/in/nandkishore-chhimpa-2a57a329a",
                 icon: FaLinkedin,
               },
               {
                 // label: "X",
-                href: "https://x.com/YOUR_USERNAME",
+                href: "https://x.com/Nandkishore2000",
                 icon: FaXTwitter,
               },
             ].map(({  href, icon: Icon }) => (
