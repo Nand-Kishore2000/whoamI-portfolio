@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0e0e0f;
+  --foreground: #e7e5e8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-red-hat-mono);
+
+  --color-electric-blue: #2997ff;
+  --color-on-electric-blue: #001b36;
+  --color-dark-surface: #0e0e0f;
+  --color-dark-on-surface: #e7e5e8;
+  --color-dark-on-surface-variant: #acaaad;
+  --color-dark-outline-variant: #48484a;
+  --color-dark-surface-container-low: #131314;
+  --color-dark-surface-container: #19191b;
+  --color-dark-surface-container-highest: #252628;
+
+  --font-display: var(--font-red-hat-display);
+  --font-headline: var(--font-red-hat-display);
+  --font-title: var(--font-instrument-sans);
+  --font-body: var(--font-instrument-sans);
+  --font-label: var(--font-red-hat-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0e0e0f;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #2997ff;
+  color: #001b36;
+}
+
+.apple-liquid-glass {
+  background: rgba(25, 25, 27, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.dock-link {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes signal-flow {
+  0% { stroke-dashoffset: 160; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-node-pulse {
+  animation: pulse-node 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-node-pulse-delayed {
+  animation: pulse-node 3.6s ease-in-out 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-signal {
+  stroke-dasharray: 40 120;
+  animation: signal-flow 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-node-pulse,
+  .animate-node-pulse-delayed,
+  .animate-signal { animation: none; }
+}
